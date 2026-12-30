@@ -157,7 +157,8 @@ red-pen/
 ├── plugin.json                    # portable plugin manifest (Agent Plugins)
 ├── .claude-plugin/
 │   ├── marketplace.json           # Claude Code marketplace catalog
-│   └── plugin.json                # Claude Code plugin manifest (version)
+│   ├── plugin.json                # Claude Code plugin manifest (version)
+│   └── icon.png                   # 512px listing icon
 ├── .agents/plugins/
 │   └── marketplace.json           # Codex marketplace catalog
 ├── skills/red-pen/
@@ -171,7 +172,7 @@ red-pen/
 ├── README.md
 ├── LICENSE                        # MIT
 ├── package.json                   # npm installer entry
-└── bin/
+└── installer/
     └── install.js                 # `npx red-pen` installer (copy + plugin modes)
 ```
 
