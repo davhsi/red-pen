@@ -17,10 +17,10 @@ function option(name, fallback) {
 }
 
 if (flag('--help') || flag('-h')) {
-  console.log(`crucible — install the Crucible skill
+  console.log(`red-pen — install the Red Pen skill
 
 Usage:
-  npx crucible [options]
+  npx red-pen [options]
 
 Options:
   --dir <path>   Skills directory to install into
@@ -29,9 +29,9 @@ Options:
   -h, --help     Show this help
 
 Examples:
-  npx crucible
-  npx crucible --dir ~/.config/opencode/skills
-  npx crucible --dir .claude/skills
+  npx red-pen
+  npx red-pen --dir ~/.config/opencode/skills
+  npx red-pen --dir .claude/skills
 `);
   process.exit(0);
 }
@@ -39,7 +39,7 @@ Examples:
 const skillsDir = path.resolve(
   option('--dir', path.join(os.homedir(), '.claude', 'skills'))
 );
-const dest = path.join(skillsDir, 'crucible');
+const dest = path.join(skillsDir, 'red-pen');
 const srcRoot = path.join(__dirname, '..');
 const items = ['SKILL.md', 'references'];
 
@@ -54,12 +54,12 @@ for (const item of items) {
   const src = path.join(srcRoot, item);
   const target = path.join(dest, item);
   if (!fs.existsSync(src)) {
-    console.error(`crucible: missing ${item} in package (${src})`);
+    console.error(`red-pen: missing ${item} in package (${src})`);
     process.exit(1);
   }
   fs.rmSync(target, { recursive: true, force: true });
   fs.cpSync(src, target, { recursive: true });
 }
 
-console.log(`Crucible skill installed to ${dest}`);
+console.log(`Red Pen skill installed to ${dest}`);
 console.log('Start a new session and ask for a stress test or a non-trivial coding task.');

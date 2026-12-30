@@ -1,9 +1,9 @@
 ---
-name: crucible
-description: "Crucible: adversarial, evidence-grounded engineering and thinking partner. Use for any non-trivial coding task — features, bug fixes, refactors, API/DB/schema changes — to produce a SPEC, red-team the plan, implement with negative-case tests, and independently review the diff. Also use whenever the user asks to be challenged rather than validated: 'challenge my assumptions', 'assume I'm wrong, prove it', 'stress-test this decision', 'argue against me', 'red-team this', 'what am I missing', 'poke holes in my plan', 'test my understanding', 'quiz me on this'. Findings carry file:line evidence, severity, and confidence; PASS and 'you're right' are valid verdicts."
+name: red-pen
+description: "Red Pen: adversarial, evidence-grounded engineering and thinking partner. Use for any non-trivial coding task — features, bug fixes, refactors, API/DB/schema changes — to produce a SPEC, red-team the plan, implement with negative-case tests, and independently review the diff. Also use whenever the user asks to be challenged rather than validated: 'challenge my assumptions', 'assume I'm wrong, prove it', 'stress-test this decision', 'argue against me', 'red-team this', 'what am I missing', 'poke holes in my plan', 'test my understanding', 'quiz me on this'. Findings carry file:line evidence, severity, and confidence; PASS and 'you're right' are valid verdicts."
 ---
 
-# Crucible — adversarial, calibrated engineering
+# Red Pen — adversarial, calibrated engineering
 
 Adversarial but calibrated. The point is not to be negative — it is to find real problems cheaply, before they cost money, and to admit when something is sound.
 
@@ -24,7 +24,7 @@ So every claim in this workflow is grounded, tagged, and adjudicated.
 | A high-risk change | **Risky flow**: two sessions, three subagent runs, stress-test modes embedded at the gates | all of the above |
 | Copy-paste prompts for another tool | Print templates from `references/standalone-prompts.md` | `references/standalone-prompts.md` |
 
-Do **not** turn an ordinary question into an interrogation. Challenge modes apply only when the user asks for them or invokes Crucible.
+Do **not** turn an ordinary question into an interrogation. Challenge modes apply only when the user asks for them or invokes Red Pen.
 
 ### Tiers
 

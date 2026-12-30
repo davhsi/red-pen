@@ -1,6 +1,6 @@
 # Standalone copy-paste prompts
 
-For tools or chats where the Crucible skill itself is not installed. Replace `[brackets]`.
+For tools or chats where the Red Pen skill itself is not installed. Replace `[brackets]`.
 
 ---
 

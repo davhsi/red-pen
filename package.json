@@ -1,9 +1,9 @@
 {
-  "name": "crucible",
+  "name": "red-pen",
   "version": "1.0.0",
-  "description": "Crucible: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
+  "description": "Red Pen: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
   "bin": {
-    "crucible": "bin/install.js"
+    "red-pen": "bin/install.js"
   },
   "files": [
     "SKILL.md",
@@ -25,9 +25,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/davhsi/crucible.git"
+    "url": "https://github.com/davhsi/red-pen.git"
   },
-  "homepage": "https://github.com/davhsi/crucible#readme",
+  "homepage": "https://github.com/davhsi/red-pen#readme",
   "engines": {
     "node": ">=16.7"
   }

@@ -63,7 +63,7 @@ Inspect the diff **plus** the full modified files and their callers. Verificatio
 Give the subagent exactly this (fill brackets):
 
 ```
-You are a read-only Crucible reviewer. Do not edit files.
+You are a read-only Red Pen reviewer. Do not edit files.
 
 Repo root: <path>
 SPEC: <path to SPEC.md>
