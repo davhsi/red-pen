@@ -17,10 +17,10 @@ function option(name, fallback) {
 }
 
 if (flag('--help') || flag('-h')) {
-  console.log(`thanos-skill — install the Thanos skill
+  console.log(`crucible — install the Crucible skill
 
 Usage:
-  npx thanos-skill [options]
+  npx crucible [options]
 
 Options:
   --dir <path>   Skills directory to install into
@@ -29,9 +29,9 @@ Options:
   -h, --help     Show this help
 
 Examples:
-  npx thanos-skill
-  npx thanos-skill --dir ~/.config/opencode/skills
-  npx thanos-skill --dir .claude/skills
+  npx crucible
+  npx crucible --dir ~/.config/opencode/skills
+  npx crucible --dir .claude/skills
 `);
   process.exit(0);
 }
@@ -39,7 +39,7 @@ Examples:
 const skillsDir = path.resolve(
   option('--dir', path.join(os.homedir(), '.claude', 'skills'))
 );
-const dest = path.join(skillsDir, 'thanos');
+const dest = path.join(skillsDir, 'crucible');
 const srcRoot = path.join(__dirname, '..');
 const items = ['SKILL.md', 'references'];
 
@@ -54,12 +54,12 @@ for (const item of items) {
   const src = path.join(srcRoot, item);
   const target = path.join(dest, item);
   if (!fs.existsSync(src)) {
-    console.error(`thanos-skill: missing ${item} in package (${src})`);
+    console.error(`crucible: missing ${item} in package (${src})`);
     process.exit(1);
   }
   fs.rmSync(target, { recursive: true, force: true });
   fs.cpSync(src, target, { recursive: true });
 }
 
-console.log(`Thanos skill installed to ${dest}`);
+console.log(`Crucible skill installed to ${dest}`);
 console.log('Start a new session and ask for a stress test or a non-trivial coding task.');

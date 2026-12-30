@@ -72,7 +72,7 @@ After the user answers:
 - Give the single next thing to study.
 - If they ask for answers or give up, reveal concise answers and still give the assessment.
 
-For the Thanos Risky flow, the implementer's version is an **ambiguity interrogation**: answer 5 SPEC questions from the SPEC alone; anything unanswerable or contradictory is a SPEC defect to fix before coding.
+For the Crucible Risky flow, the implementer's version is an **ambiguity interrogation**: answer 5 SPEC questions from the SPEC alone; anything unanswerable or contradictory is a SPEC defect to fix before coding.
 
 ---
 

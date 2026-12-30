@@ -1,9 +1,9 @@
 {
-  "name": "thanos-skill",
+  "name": "crucible",
   "version": "1.0.0",
-  "description": "Thanos: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
+  "description": "Crucible: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
   "bin": {
-    "thanos-skill": "bin/install.js"
+    "crucible": "bin/install.js"
   },
   "files": [
     "SKILL.md",
@@ -25,9 +25,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/davhsi/thanos-skill.git"
+    "url": "https://github.com/davhsi/crucible.git"
   },
-  "homepage": "https://github.com/davhsi/thanos-skill#readme",
+  "homepage": "https://github.com/davhsi/crucible#readme",
   "engines": {
     "node": ">=16.7"
   }
