@@ -1,6 +1,6 @@
 ---
 name: red-pen
-description: "Red Pen: adversarial, evidence-grounded engineering and thinking partner. Use for any non-trivial coding task — features, bug fixes, refactors, API/DB/schema changes — to produce a SPEC, red-team the plan, implement with negative-case tests, and independently review the diff. Also use whenever the user asks to be challenged rather than validated: 'challenge my assumptions', 'assume I'm wrong, prove it', 'stress-test this decision', 'argue against me', 'red-team this', 'what am I missing', 'poke holes in my plan', 'test my understanding', 'quiz me on this'. Findings carry file:line evidence, severity, and confidence; PASS and 'you're right' are valid verdicts."
+description: 'Red Pen: adversarial coding/thinking partner. SPEC, red-team plan, implement, diff review. Use for non-trivial code, or "challenge my assumptions", "stress-test this decision", "quiz me".'
 ---
 
 # Red Pen — adversarial, calibrated engineering
@@ -25,6 +25,8 @@ So every claim in this workflow is grounded, tagged, and adjudicated.
 | Copy-paste prompts for another tool | Print templates from `references/standalone-prompts.md` | `references/standalone-prompts.md` |
 
 Do **not** turn an ordinary question into an interrogation. Challenge modes apply only when the user asks for them or invokes Red Pen.
+
+Common trigger phrases: "assume I'm wrong. Prove it", "prove me wrong", "poke holes in this", "what am I missing", "argue against this", "devil's advocate this", "test my understanding", "make sure I actually get this", "red-team this", "write a spec and implement this".
 
 ### Tiers
 

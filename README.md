@@ -7,23 +7,43 @@ It works for two kinds of asks:
 - **Code changes** — features, bug fixes, refactors, API/DB/schema changes. Auto-tiers into Direct (tiny), Lean (one session, one verifier subagent), or Risky (two sessions, fresh reviewers).
 - **Thinking challenges** — "challenge my assumptions", "assume I'm wrong, prove it", "stress-test this decision", "test my understanding". Three modes (Challenge / Decision / Test), calibrated so "you're right" and "you understand this" are valid outcomes.
 
-## Requirements
+## Works with
 
-Works with Claude Code / OpenCode-style harnesses that support skills. A subagent tool is recommended (used for independent reviewers); without one, the skill runs the review lenses inline.
+Red Pen is a standard `SKILL.md` skill (Agent Skills format), so it runs in Claude Code, Claude.ai, Codex CLI, OpenCode and similar agents.
+
+| Tool | Install | Invoke |
+|---|---|---|
+| **Claude Code** | `npx github:davhsi/red-pen` → `~/.claude/skills/red-pen` | Describe a task, or say "use the red-pen skill" |
+| **Claude.ai / Claude Desktop** | Upload a ZIP of the `red-pen/` folder (or the `red-pen.zip` release asset) via **Customize → Skills → + → Upload skill**; code execution must be on | Describe a task; make sure the skill toggle is on |
+| **Codex CLI / IDE extension / ChatGPT desktop** | `npx github:davhsi/red-pen --codex` → `~/.agents/skills/red-pen` | `$red-pen`, `/skills`, or just describe a task |
+| **OpenCode** | `npx github:davhsi/red-pen --dir ~/.config/opencode/skills` | Describe a task, or say "use red-pen" |
+| **Anything else** | Paste prompts from `references/standalone-prompts.md` | — |
 
 ## Install
 
-**npm (recommended):**
+**Install for Claude Code (default):**
 
 ```bash
-npx red-pen
+npx github:davhsi/red-pen
 ```
 
-This copies the skill (plus its `references/`) into `~/.claude/skills/red-pen`. Pick a different target with `--dir`:
+**Install for Codex (and other agents that read `.agents/skills`):**
 
 ```bash
-npx red-pen --dir ~/.config/opencode/skills   # OpenCode global skills
-npx red-pen --dir .claude/skills              # project-local
+npx github:davhsi/red-pen --codex
+```
+
+**Install for both at once:**
+
+```bash
+npx github:davhsi/red-pen --all
+```
+
+**Project-local** (checked into the repo, shared with the team):
+
+```bash
+npx github:davhsi/red-pen --dir .claude/skills   # Claude Code
+npx github:davhsi/red-pen --dir .agents/skills   # Codex
 ```
 
 **Manual:** copy `SKILL.md` and `references/` into your skills directory:
@@ -34,7 +54,11 @@ mkdir -p ~/.claude/skills/red-pen
 cp -R red-pen/SKILL.md red-pen/references ~/.claude/skills/red-pen/
 ```
 
-Restart or start a new session so the skill is picked up.
+Once published on npm, the same commands work as `npx red-pen ...`.
+
+Restart or start a new session so the skill is picked up. **Codex does not read `~/.claude/skills`** — use `--codex` or `--dir .agents/skills`.
+
+**Requirements:** an agent that supports `SKILL.md` skills. A subagent tool is recommended (used for independent reviewers); if the harness has none — as in some Codex setups — Red Pen runs the review lenses inline and says so.
 
 ## Use
 
