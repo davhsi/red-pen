@@ -66,25 +66,37 @@ Just describe the task — the skill's description handles triggering — or inv
 
 | You want | Say something like | What happens |
 |---|---|---|
-| Build a non-trivial feature or fix | "Add pagination to the orders endpoint" | Tiers the task, writes `SPEC.md`, red-teams the plan, implements with negative tests, reviews the diff |
-| High-risk change | "Add a role column and migrate the users table" | Risky flow: decision stress-test, Plan Challenger, implementation + fresh Diff Verifier |
+| See what's wrong first | "Find the issues in this module" / "Audit this" | **Diagnose only**: findings in a plain-language plan card. Nothing is edited |
+| Build a non-trivial feature or fix | "Add pagination to the orders endpoint" | Writes `SPEC.md`, red-teams the plan, **shows a plan card and waits**, then implements approved items with negative tests and reviews the diff |
+| High-risk change | "Add a role column and migrate the users table" | Risky flow: decision stress-test, Plan Challenger, plan card + approval, implementation + fresh Diff Verifier |
+| Skip the approval gate | "just do it" / "auto" / "no approval needed" | Auto mode: plans, red-teams, implements and verifies without stopping |
+| Review a diff | "Review this diff with red-pen" | Gate 2 only: actionable blockers with `file:line` |
 | Tiny change | "Fix the typo in the error message" | Direct: implements and self-checks — no SPEC ceremony |
 | Challenge a belief | "Assume I'm wrong. Prove it: <claim>" | Mode A |
 | Stress-test a decision | "Argue against this: <decision>" | Mode B |
 | Test understanding | "Quiz me on <topic>" | Mode C |
 
+**Default posture: propose first, edit only on approval.** The plan card lists findings with stable IDs (`1`, `2`, …) and asks:
+
+```
+Reply:  go  ·  go 1,3  ·  explain 4  ·  plan only  ·  cancel
+```
+
+`explain N` gives you what's wrong, the evidence, the impact and fix options without dumping code. Approved IDs map straight through implementation, tests and the final report.
+
 ## Using Red Pen in a development workflow
 
 ### 1. Before you start a ticket
 
-Paste the ticket with "red-pen this" (or just "Implement `<ticket>`"). Red Pen explores the code once, writes `SPEC.md` with an evidence table (`file:line`), blast radius, ≥5 failure modes and a negative-case test list, then a fresh verifier subagent attacks that plan. You get an adjudicated SPEC — commit it or drop it in the PR description as your design doc.
+Paste the ticket with "red-pen this" (or just "Implement `<ticket>`"). Red Pen explores the code once, writes `SPEC.md` with an evidence table (`file:line`), blast radius, ≥5 failure modes and a negative-case test list, then a fresh verifier subagent attacks that plan. You get an adjudicated SPEC and a **plan card** — the summary of what's wrong, what it will change, risk, and tests. Nothing is edited until you reply `go` (or pick IDs, or ask `explain N`). Commit the SPEC or drop it in the PR description as your design doc.
 
 - **Standard feature / bug fix** — one conversation, one verifier subagent across plan review and diff review. No copy-pasting between chats.
-- **High-risk change** (auth, payments, migrations, public APIs, shared state) — two sessions: Session 1 produces the adjudicated SPEC; Session 2 implements and gets a fresh diff review. Hand off just the `SPEC.md` path.
+- **High-risk change** (auth, payments, migrations, public APIs, shared state) — two sessions: Session 1 produces the adjudicated SPEC and plan card; after you approve, Session 2 implements and gets a fresh diff review. Hand off just the `SPEC.md` path.
+- **In a hurry** — add "auto" / "just do it" to skip the approval gate.
 
 ### 2. While implementing
 
-Let Red Pen implement from the SPEC, or implement yourself and have it review. It follows the SPEC strictly, logs any deviation with a reason, and writes tests red → green. It runs tests, linter and typechecker before claiming anything is green.
+Let Red Pen implement the approved items from the SPEC, or implement yourself and have it review. It follows the SPEC strictly, logs any deviation with a reason, pauses if scope grows beyond the approved plan, and writes tests red → green. It runs tests, linter and typechecker before claiming anything is green. Progress is one concise line per finding ID; the final report maps each ID to its change, test/proof and status.
 
 ### 3. At review time
 
@@ -97,7 +109,8 @@ Use the three modes standalone: before committing to an architecture ("argue aga
 ### What stays human
 
 - Answering the one clarifying question when the target is missing.
-- Reading the Decision Record and Assumptions in `SPEC.md` before approving.
+- Approving the plan card (`go`, `go 1,3`, `explain N`, `plan only`, `cancel`).
+- Reading the Decision Record and Assumptions in `SPEC.md` for high-risk work.
 - Resolving anything marked `DEFER`.
 - Final merge / approval.
 
@@ -115,9 +128,10 @@ red-pen/
     ├── stress-test-modes.md       # Modes A / B / C
     ├── spec-template.md           # SPEC.md structure
     ├── review-lenses.md           # Gate 1 Plan lens, Gate 2 Diff lens, reviewer brief
+    ├── plan-approval.md           # approval gate, plan card, explain format, final report
     └── standalone-prompts.md      # copy-paste prompts for tools without skills
 ```
 
 ## Design in one line
 
-Fewer contexts, stronger evidence: the architect explores once and writes an evidence table with `file:line` citations; reviewers verify those citations instead of re-reading the repo; every finding is severity/evidence/confidence-tagged and adjudicated before any code changes; `PASS` is allowed.
+Fewer contexts, stronger evidence, no surprises: the architect explores once and writes an evidence table with `file:line` citations; reviewers verify those citations instead of re-reading the repo; every finding is severity/evidence/confidence-tagged and adjudicated; you approve the plan card before any edit; `PASS` is allowed.
