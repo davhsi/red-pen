@@ -1,0 +1,20 @@
+{
+  "name": "red-pen",
+  "version": "1.2.0",
+  "description": "Red Pen: adversarial coding and thinking partner. SPEC, red-team the plan, approve, implement, review the diff — or challenge assumptions, stress-test decisions, and quiz you.",
+  "author": {
+    "name": "davhsi",
+    "url": "https://github.com/davhsi"
+  },
+  "homepage": "https://github.com/davhsi/red-pen",
+  "repository": "https://github.com/davhsi/red-pen",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "adversarial",
+    "red-team",
+    "code-review",
+    "spec",
+    "stress-test"
+  ]
+}

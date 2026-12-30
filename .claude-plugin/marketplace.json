@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "red-pen",
+  "description": "Red Pen: adversarial coding and thinking partner for Claude Code.",
+  "owner": {
+    "name": "davhsi",
+    "url": "https://github.com/davhsi"
+  },
+  "plugins": [
+    {
+      "name": "red-pen",
+      "description": "Plan first, red-team, approve, implement, review — plus calibrated thinking challenges.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

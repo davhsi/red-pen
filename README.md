@@ -11,32 +11,66 @@ It works for two kinds of asks:
 
 Red Pen is a standard `SKILL.md` skill (Agent Skills format), so it runs in Claude Code, Claude.ai, Codex CLI, OpenCode and similar agents.
 
-| Tool | Install | Invoke |
-|---|---|---|
-| **Claude Code** | `npx github:davhsi/red-pen` → `~/.claude/skills/red-pen` | Describe a task, or say "use the red-pen skill" |
-| **Claude.ai / Claude Desktop** | Upload a ZIP of the `red-pen/` folder (or the `red-pen.zip` release asset) via **Customize → Skills → + → Upload skill**; code execution must be on | Describe a task; make sure the skill toggle is on |
-| **Codex CLI / IDE extension / ChatGPT desktop** | `npx github:davhsi/red-pen --codex` → `~/.agents/skills/red-pen` | `$red-pen`, `/skills`, or just describe a task |
-| **OpenCode** | `npx github:davhsi/red-pen --dir ~/.config/opencode/skills` | Describe a task, or say "use red-pen" |
-| **Anything else** | Paste prompts from `references/standalone-prompts.md` | — |
+| Tool | Install | Updates | Invoke |
+|---|---|---|---|
+| **Claude Code** (plugin, auto-updating) | `claude plugin install red-pen --marketplace davhsi/red-pen` or `npx github:davhsi/red-pen --plugin` | **Automatic** — plugin marketplace with `autoUpdate: true` | Describe a task, or `/red-pen` |
+| **Codex CLI / IDE extension / ChatGPT desktop** (plugin) | `codex plugin marketplace add davhsi/red-pen` then `codex plugin add red-pen@red-pen`, or `npx github:davhsi/red-pen --codex-plugin` | `codex plugin marketplace upgrade red-pen && codex plugin add red-pen@red-pen` | `$red-pen`, `/skills`, or just describe a task |
+| **Claude.ai / Claude Desktop** | Upload `red-pen-skill.zip` release asset via **Customize → Skills → + → Upload skill**; code execution must be on | Re-upload the new ZIP | Describe a task; make sure the skill toggle is on |
+| **Claude Code** (copy) | `npx github:davhsi/red-pen` → `~/.claude/skills/red-pen` | Re-run the command | Describe a task, or say "use the red-pen skill" |
+| **Codex** (copy) | `npx github:davhsi/red-pen --codex` → `~/.agents/skills/red-pen` | Re-run the command | `$red-pen`, `/skills`, or describe a task |
+| **OpenCode** | `npx github:davhsi/red-pen --dir ~/.config/opencode/skills` | Re-run the command | Describe a task, or say "use red-pen" |
+| **Anything else** | Paste prompts from `references/standalone-prompts.md` | — | — |
 
 ## Install
 
-**Install for Claude Code (default):**
+### Claude Code — plugin marketplace (set up once, updates automatically)
 
 ```bash
-npx github:davhsi/red-pen
+claude plugin install red-pen --marketplace davhsi/red-pen
 ```
 
-**Install for Codex (and other agents that read `.agents/skills`):**
+Then turn on auto-update for the `red-pen` marketplace: run `/plugin` → **Marketplaces** → **red-pen** → enable auto-update. Or do both in one step:
 
 ```bash
-npx github:davhsi/red-pen --codex
+npx github:davhsi/red-pen --plugin
 ```
 
-**Install for both at once:**
+`--plugin` runs the marketplace add + install, and writes `autoUpdate: true` (and `red-pen@red-pen` enabled) into `~/.claude/settings.json`. After that, new Red Pen versions arrive in the background — no reinstall; restart Claude Code / `/reload-plugins` when it tells you an update was fetched.
+
+Manual equivalent if you prefer to edit settings yourself (`~/.claude/settings.json`):
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "red-pen": {
+      "source": { "source": "github", "repo": "davhsi/red-pen" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": { "red-pen@red-pen": true }
+}
+```
+
+### Codex — plugin marketplace
 
 ```bash
-npx github:davhsi/red-pen --all
+codex plugin marketplace add davhsi/red-pen
+codex plugin add red-pen@red-pen
+# or: npx github:davhsi/red-pen --codex-plugin
+```
+
+Update later (Codex does not auto-upgrade third-party Git marketplaces in the background):
+
+```bash
+codex plugin marketplace upgrade red-pen && codex plugin add red-pen@red-pen
+```
+
+### Copy installs (any agent)
+
+```bash
+npx github:davhsi/red-pen           # Claude Code  -> ~/.claude/skills/red-pen
+npx github:davhsi/red-pen --codex   # Codex        -> ~/.agents/skills/red-pen
+npx github:davhsi/red-pen --all     # both
 ```
 
 **Project-local** (checked into the repo, shared with the team):
@@ -46,17 +80,19 @@ npx github:davhsi/red-pen --dir .claude/skills   # Claude Code
 npx github:davhsi/red-pen --dir .agents/skills   # Codex
 ```
 
-**Manual:** copy `SKILL.md` and `references/` into your skills directory:
+**Manual:** copy `skills/red-pen/SKILL.md` and `skills/red-pen/references/` into your skills directory:
 
 ```bash
 git clone https://github.com/davhsi/red-pen.git
 mkdir -p ~/.claude/skills/red-pen
-cp -R red-pen/SKILL.md red-pen/references ~/.claude/skills/red-pen/
+cp -R red-pen/skills/red-pen/SKILL.md red-pen/skills/red-pen/references ~/.claude/skills/red-pen/
 ```
 
 Once published on npm, the same commands work as `npx red-pen ...`.
 
-Restart or start a new session so the skill is picked up. **Codex does not read `~/.claude/skills`** — use `--codex` or `--dir .agents/skills`.
+Restart or start a new session so the skill is picked up. **Codex does not read `~/.claude/skills`** — use `--codex`, `--codex-plugin`, or `--dir .agents/skills`.
+
+If you previously copy-installed Red Pen and now switch to the plugin, remove the old copy to avoid duplicates: `rm -rf ~/.claude/skills/red-pen ~/.agents/skills/red-pen`.
 
 **Requirements:** an agent that supports `SKILL.md` skills. A subagent tool is recommended (used for independent reviewers); if the harness has none — as in some Codex setups — Red Pen runs the review lenses inline and says so.
 
@@ -118,18 +154,25 @@ Use the three modes standalone: before committing to an architecture ("argue aga
 
 ```
 red-pen/
-├── SKILL.md                       # routing, tiers, flows, calibration rules
+├── plugin.json                    # portable plugin manifest (Agent Plugins)
+├── .claude-plugin/
+│   ├── marketplace.json           # Claude Code marketplace catalog
+│   └── plugin.json                # Claude Code plugin manifest (version)
+├── .agents/plugins/
+│   └── marketplace.json           # Codex marketplace catalog
+├── skills/red-pen/
+│   ├── SKILL.md                   # routing, tiers, flows, calibration rules
+│   └── references/
+│       ├── stress-test-modes.md   # Modes A / B / C
+│       ├── spec-template.md       # SPEC.md structure
+│       ├── review-lenses.md       # Gate 1 Plan lens, Gate 2 Diff lens, reviewer brief
+│       ├── plan-approval.md       # approval gate, plan card, explain format, final report
+│       └── standalone-prompts.md  # copy-paste prompts for tools without skills
 ├── README.md
 ├── LICENSE                        # MIT
 ├── package.json                   # npm installer entry
-├── bin/
-│   └── install.js                 # `npx red-pen` installer
-└── references/
-    ├── stress-test-modes.md       # Modes A / B / C
-    ├── spec-template.md           # SPEC.md structure
-    ├── review-lenses.md           # Gate 1 Plan lens, Gate 2 Diff lens, reviewer brief
-    ├── plan-approval.md           # approval gate, plan card, explain format, final report
-    └── standalone-prompts.md      # copy-paste prompts for tools without skills
+└── bin/
+    └── install.js                 # `npx red-pen` installer (copy + plugin modes)
 ```
 
 ## Design in one line

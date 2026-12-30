@@ -1,22 +1,26 @@
 {
   "name": "red-pen",
-  "version": "1.1.0",
-  "description": "Red Pen: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
+  "version": "1.2.0",
+  "description": "Red Pen: adversarial, evidence-grounded engineering and thinking skill + plugin for Claude Code, Codex, Claude.ai and OpenCode.",
   "bin": {
     "red-pen": "bin/install.js"
   },
   "files": [
-    "SKILL.md",
-    "references",
+    "skills/red-pen",
+    "plugin.json",
+    ".claude-plugin",
+    ".agents",
     "bin",
     "README.md",
     "LICENSE"
   ],
   "keywords": [
     "claude-code",
+    "codex",
     "opencode",
     "agent-skill",
     "skill",
+    "plugin",
     "adversarial",
     "red-team",
     "code-review",
