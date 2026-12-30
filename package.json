@@ -1,0 +1,34 @@
+{
+  "name": "thanos-skill",
+  "version": "1.0.0",
+  "description": "Thanos: adversarial, evidence-grounded engineering and thinking skill for Claude Code and OpenCode.",
+  "bin": {
+    "thanos-skill": "bin/install.js"
+  },
+  "files": [
+    "SKILL.md",
+    "references",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude-code",
+    "opencode",
+    "agent-skill",
+    "skill",
+    "adversarial",
+    "red-team",
+    "code-review",
+    "spec"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davhsi/thanos-skill.git"
+  },
+  "homepage": "https://github.com/davhsi/thanos-skill#readme",
+  "engines": {
+    "node": ">=16.7"
+  }
+}
