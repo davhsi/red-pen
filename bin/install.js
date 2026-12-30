@@ -96,7 +96,7 @@ if (has('--plugin')) {
     console.error('red-pen: `claude` CLI not found on PATH. Install Claude Code, or copy-install with --claude.');
     process.exit(1);
   }
-  const added = run('claude', ['plugin', 'marketplace', 'add', REPO], 'marketplace add');
+  const added = run('claude', ['plugin', 'marketplace', 'add', `https://github.com/${REPO}.git`], 'marketplace add');
   const installed = run('claude', ['plugin', 'install', 'red-pen@red-pen'], 'plugin install');
   const patched = patchClaudeSettings();
   if (!patched) process.exit(1);
